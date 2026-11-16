@@ -1,75 +1,74 @@
-# React + TypeScript + Vite
+# Administrador de tareas Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación desarrollada con React, TypeScript, Vite y PNPM.
 
-Currently, two official plugins are available:
+## Funciones actuales
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Operaciones CRUD de tareas.
+- Validación al registrar y editar.
+- Búsqueda por título.
+- Filtro por estado.
+- Ordenamiento de resultados.
+- Persistencia mediante localStorage.
+- Paginación local de resultados (5 por página).
+- Interfaz adaptable.
 
-## React Compiler
+## Ejecución
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+pnpm install
+pnpm dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Validación técnica
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+pnpm lint
+pnpm build
 ```
+
+## Estructura principal
+
+- `src/models`: tipos `Task`, `TaskFilter`, `TaskSort` y `TaskViewOptions`.
+- `src/utils/task-validation.ts`: regla única de validación de títulos.
+- `src/services/task-query.service.ts`: búsqueda, filtro y ordenamiento sin mutar la colección.
+- `src/services/task-storage.service.ts`: lectura y escritura validada en localStorage.
+- `src/components`: componentes de presentación e interacción.
+
+## Alcance
+
+Esta versión utiliza almacenamiento local del navegador (clave `task-manager.tasks`).
+La conexión con la API REST se realizará en el EC3.
+
+# Administrador de tareas Frontend
+Aplicación desarrollada con React, TypeScript,
+Vite, React Router y PNPM.
+## Funciones actuales
+- Navegación SPA.
+- Página de inicio.
+- Administración de tareas.
+- Detalle mediante una ruta dinámica.
+- Página 404.
+- Operaciones CRUD.
+- Validación de títulos.
+- Búsqueda, filtros y ordenamiento.
+- Persistencia mediante localStorage.
+- Interfaz adaptable.
+## Rutas
+- `/`
+- `/tasks`
+- `/tasks/:taskId`
+- `*`
+## Ejecución
+```bash
+pnpm install
+pnpm dev
+```
+## Validación técnica
+```bash
+pnpm lint
+pnpm build
+```
+## Alcance
+Esta versión utiliza almacenamiento local.
+La API REST se integrará en la Actividad 10.
