@@ -1,38 +1,45 @@
+import type { PageMeta } from '../models/api.types';
 interface TaskPaginationProps {
-  currentPage: number;
-  totalPages: number;
-  onPageChange: (page: number) => void;
+meta: PageMeta;
+disabled: boolean;
+onPageChange: (page: number) => void;
 }
-
 export function TaskPagination({
-  currentPage,
-  totalPages,
-  onPageChange,
+meta,
+disabled,
+onPageChange,
 }: TaskPaginationProps) {
-  const isFirstPage = currentPage <= 1;
-  const isLastPage = currentPage >= totalPages;
-
-  return (
-    <nav className="pagination" aria-label="Paginación de tareas">
-      <button
-        type="button"
-        onClick={() => onPageChange(currentPage - 1)}
-        disabled={isFirstPage}
-      >
-        Anterior
-      </button>
-
-      <p className="pagination__label" aria-live="polite">
-        Página {currentPage} de {totalPages}
-      </p>
-
-      <button
-        type="button"
-        onClick={() => onPageChange(currentPage + 1)}
-        disabled={isLastPage}
-      >
-        Siguiente
-      </button>
-    </nav>
-  );
+if (meta.totalPages <= 1) {
+return null;
+}
+return (
+<nav
+className="pagination"
+aria-label="Paginación de tareas"
+>
+<button
+type="button"
+disabled={
+  disabled || !meta.hasPreviousPage
+}
+onClick={() =>
+onPageChange(meta.page - 1)
+}
+>
+Anterior
+</button>
+<span aria-live="polite">
+Página {meta.page} de {meta.totalPages}
+</span>
+<button
+type="button"
+disabled={disabled || !meta.hasNextPage}
+onClick={() =>
+onPageChange(meta.page + 1)
+}
+>
+Siguiente
+</button>
+</nav>
+);
 }
