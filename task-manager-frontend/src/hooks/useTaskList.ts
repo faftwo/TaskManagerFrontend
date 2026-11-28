@@ -40,6 +40,7 @@ export function useTaskList(query: TaskListQuery, accessToken: string | null) {
       });
       return;
     }
+    const token = accessToken;
     const controller = new AbortController();
     async function load(): Promise<void> {
       setState((current) => ({
@@ -57,7 +58,7 @@ export function useTaskList(query: TaskListQuery, accessToken: string | null) {
             sortBy,
             order,
           },
-          accessToken,
+          token,
           controller.signal,
         );
         setState({
