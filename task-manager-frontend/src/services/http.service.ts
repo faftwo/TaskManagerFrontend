@@ -7,6 +7,10 @@ message: string;
 requestId?: string;
 details?: unknown;
 }
+type UnauthorizedHandler = () => void;
+let unauthorizedHandler:
+| UnauthorizedHandler
+| undefined;
 export class HttpError extends Error {
 readonly status: number;
 readonly code: string;
@@ -20,6 +24,16 @@ this.code = options.code;
 this.requestId = options.requestId;
 this.details = options.details;
 }
+}
+export function setUnauthorizedHandler(
+handler: UnauthorizedHandler,
+): () => void {
+unauthorizedHandler = handler;
+return () => {
+if (unauthorizedHandler === handler) {
+unauthorizedHandler = undefined;
+}
+};
 }
 function isRecord(
 value: unknown,
@@ -60,12 +74,20 @@ message:
 export async function httpRequest<T>(
 path: string,
 options: RequestInit = {},
+accessToken?: string,
 ): Promise<T> {
 const headers = new Headers(options.headers);
 headers.set('Accept', 'application/json');
 if (options.body && !headers.has('Content-Type')) {
 headers.set('Content-Type', 'application/json');
-}try {
+}
+if (accessToken) {
+headers.set(
+'Authorization',
+`Bearer ${accessToken}`,
+);
+}
+try {
 const response = await fetch(
 `${API_URL}${path}`,
 {
@@ -78,6 +100,9 @@ return undefined as T;
 }
 const payload = await readPayload(response);
 if (!response.ok) {
+if (response.status === 401 && accessToken) {
+unauthorizedHandler?.();
+}
 if (isApiErrorBody(payload)) {
 throw new HttpError({
 status: response.status,
@@ -90,8 +115,7 @@ details: payload.error.details,
 throw new HttpError({
 status: response.status,
 code: 'HTTP_ERROR',
-message:
-'La API respondió con un error.',
+message: 'La API respondió con un error.',
 });
 }
 return payload as T;
@@ -105,8 +129,7 @@ throw error;
 throw new HttpError({
 status: 0,
 code: 'NETWORK_ERROR',
-message:
-'No fue posible conectar con la API.',
+message: 'No fue posible conectar con la API.',
 });
 }
 }
